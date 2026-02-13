@@ -45,7 +45,7 @@ function Service() {
               <option value='aba_amha'>አባ አምሃ</option>
             </optgroup>
             
-            <optgroup label='ነሻ'>
+            <optgroup label='ንስሃ'>
               <option value='aba_gebrekidan'>አባ ገብረኪዳን</option>
               <option value='aba_yakob'>አባ ያኮብ</option>
               <option value='aba_amha'>አባ አምሃ</option>
