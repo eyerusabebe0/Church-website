@@ -1,51 +1,59 @@
-
 import React, { useState } from 'react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import '../App.css';
+
+const QUESTIONS = [
+  {
+    q: 'እግዚአብሔር ማነው?',
+    a: 'እግዚአብሔር የሁሉም ፍጥረት ፈጣሪ ነው፤ ሁሉን በፍቅር የሚመራ እና የሚጠብቅ ነው።',
+  },
+  {
+    q: 'ኢየሱስ ክርስቶስ ማነው?',
+    a: 'ኢየሱስ ክርስቶስ እግዚአብሔር ልጅ ናቸው፤ በሰው ልጅ ሆነው በዓለም ዘንድ የተላከ መልእክት እና የኀጥያት ድርሻ ናቸው።',
+  },
+  {
+    q: 'ክርስትና ምን ያህል ነው?',
+    a: 'ክርስትና የእግዚአብሔርን ፍቅር በመቀበል እና ኢየሱስን በመከተል የሰው ነፍስን ለማሳደግ የሚመራ መንገድ ነው።',
+  },
+  {
+    q: 'መዝሙር ምንድን ነው?',
+    a: 'መዝሙር ለእግዚአብሔር ምስጋና ማቅረብና የመንፈስ ማነጽ መንገድ ነው። በቤተክርስቲያን እና በቤተሰቦች የሚዘምር ነው።',
+  },
+];
 
 function QA() {
- const[isOpen1,setIsOpen1]=useState(false);
- const[isOpen2,setIsOpen2]=useState(false);
- const[isOpen3,setIsOpen3]=useState(false);
- const[isOpen4,setIsOpen4]=useState(false);
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const toggle = (index) => {
+    setOpenIndex((current) => (current === index ? null : index));
+  };
 
   return (
-    
     <div>
-     
-    <div className='qa'>
-      
       <main>
+        <span className="eyebrow">ጥያቄና መልስ</span>
         <h1>በተደጋጋሚ የሚነሱ ጥያቄዎች</h1>
-        <div>
-          <h3>እግዚአብሔር ማነው? <span onClick={()=>setIsOpen1(!isOpen1)}>{isOpen1? "-":"+"}</span></h3>
-          {isOpen1 && (<p >እግዚአብሔር የሁሉም ፍጥረት ፈጣሪ ነው፤ ሁሉን በፍቅር የሚመራ እና የሚጠብቅ ነው።</p>)}
-          
-        </div>
-        
-        <div>
-          <h3>ኢየሱስ ክርስቶስ ማነው? <span onClick={()=>setIsOpen2(!isOpen2)}>{isOpen2?"-":"+"}</span></h3>
-          {isOpen2 && (<p>ኢየሱስ ክርስቶስ እግዚአብሔር ልጅ ናቸው፤ በሰው ልጅ ሆነው በዓለም ዘንድ የተላከ መልእክት እና የኀጥያት ድርሻ ናቸው።</p>)}
-          
-        </div>
-        
-        <div>
-          <h3>ክርስትና ምን ያህል ነው? <span onClick={()=>setIsOpen3(!isOpen3)}>{isOpen3?"-":"+"}</span></h3>
-          {isOpen3 && (<p>ክርስትና የእግዚአብሔርን ፍቅር በመቀበል እና ኢየሱስን በመከተል የሰው ነፍስን ለማሳደግ የሚመራ መንገድ ነው።</p>)}
-          
-        </div>
-        
-        <div>
-          <h3>መዝሙር ምንድን ነው? <span onClick={()=>setIsOpen4(!isOpen4)}>{isOpen4?"-":"+"}</span></h3>
-          {isOpen4 && (<p>መዝሙር ለእግዚአብሔር ምስጋና ማቅረብና የመንፈስ ማነጽ መንገድ ነው። በቤተክርስቲያን እና በቤተሰቦች የሚዘምር ነው።</p>)}
-          
+
+        <div className="qa-list">
+          {QUESTIONS.map((item, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div className={`qa-item ${isOpen ? 'qa-item--open' : ''}`} key={item.q}>
+                <button
+                  type="button"
+                  className="qa-item__question"
+                  onClick={() => toggle(index)}
+                  aria-expanded={isOpen}
+                >
+                  <h3>{item.q}</h3>
+                  <span className="qa-item__toggle" aria-hidden="true">
+                    {isOpen ? '−' : '+'}
+                  </span>
+                </button>
+                {isOpen && <p className="qa-item__answer">{item.a}</p>}
+              </div>
+            );
+          })}
         </div>
       </main>
-      <hr />
-    
-    </div>
-   
     </div>
   );
 }
